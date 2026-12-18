@@ -1,0 +1,13 @@
+# Compiled Java bytecode
+*.class
+out/
+
+# Logs
+*.log
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

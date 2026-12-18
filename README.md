@@ -1,132 +1,102 @@
-# Mini Search Engine (Java)
+# Mini Search Engine
 
-A Java-based desktop search engine that indexes local text documents and allows users to search through them efficiently. The project demonstrates fundamental concepts of information retrieval, data structures, text processing, file handling, and multithreading through a graphical user interface.
+A desktop and CLI full-text search engine in Java featuring an inverted index, TF-IDF relevance ranking, stop-word filtering, exact phrase search, contextual snippet highlighting, and live filesystem monitoring.
 
-## Features
+![Mini Search Engine GUI](screenshots/search-gui.png)
 
-- **Document Loading:** Reads `.txt` files from a local documents folder.
-- **Text Tokenization:** Converts text into searchable words by removing punctuation and normalizing text.
-- **Inverted Index:** Maps each word to the documents containing it and tracks word frequency.
-- **Multi-Keyword Search:** Searches documents using multiple keywords.
-- **TF-IDF Ranking:** Ranks search results based on keyword relevance.
-- **Phrase Search:** Finds documents containing an exact phrase.
-- **Stop Words Filtering:** Removes common words from normal search queries.
-- **Search Snippets:** Displays relevant text around matching keywords.
-- **Keyword Highlighting:** Highlights matching search terms in result snippets.
-- **Open Document:** Allows users to open and read the full content of a document.
-- **Search History:** Keeps track of the latest 10 searches during the current application session.
-- **Automatic File Monitoring:** Detects newly created, modified, and deleted documents while the application is running.
-- **Graphical User Interface:** Provides an interactive desktop interface built with Java Swing.
-- **Background Search Processing:** Uses SwingWorker to perform searches without freezing the GUI.
+## Overview
 
-## Technologies Used
+`MiniSearchEngine` indexes local `.txt` documents in memory using an inverted index (`word -> {document -> frequency}`) and serves two query modes:
 
-- Java (JDK 21)
-- Java Swing (GUI Development)
-- Java Collections Framework
-- Java NIO (File Handling and WatchService)
-- Multithreading and Concurrency
-- TF-IDF Information Retrieval
-- Visual Studio Code
+1. **Normal Search (Keywords):** Tokenizes queries, removes common stop words, scores matching documents using TF-IDF (`termFrequency * idf`), and returns ranked results with contextual snippets and highlighted search terms.
+2. **Exact Phrase Search:** Scans tokenized document sequences (`PhraseSearcher`) to match exact multi-word phrases in order.
 
-## Project Structure
+A background daemon thread (`DocumentWatcher`) uses Java NIO `WatchService` to detect newly created, modified, or deleted `.txt` files and update the index automatically without restarting the application.
+
+## Key Features
+
+- **Text Tokenization & Normalization (`TextProcessor`):** Lowercases text, strips punctuation (`[^a-z0-9\s]`), and splits into normalized word tokens.
+- **Stop-Word Filtering (`StopWordsFilter`):** Filters common English stop words during keyword searches while retaining all tokens for exact phrase matching.
+- **Thread-Safe Inverted Index (`InvertedIndex`):** Synchronized `Map<String, Map<String, Integer>>` supporting incremental document addition, removal, and updates.
+- **TF-IDF Relevance Ranking (`TFIDFRanker`):** Computes smoothed IDF `log((totalDocuments + 1) / (documentFrequency + 1)) + 1` multiplied by term frequency and summed across query tokens.
+- **Exact Phrase Matching (`PhraseSearcher`):** Sliding-window token sequence matching over normalized document tokens.
+- **Snippet Generation & Term Highlighting (`SnippetGenerator` + `SearchEngineGUI`):** Extracts surrounding context around matched terms and highlights keywords in results and document previews.
+- **Live Document Monitoring (`DocumentWatcher`):** Watches root directories recursively using `java.nio.file.WatchService`, automatically skipping system/build directories (`node_modules`, `.git`, `target`, `build`, `venv`, etc.) and files larger than 5 MB.
+- **Interactive Java Swing UI (`SearchEngineGUI`):** Background `SwingWorker` search execution, mode toggle (`Keywords` / `Exact phrase`), recent search history chips (up to 10 queries), relevance bars, and full document viewer.
+- **Console Mode (`Main`):** Interactive CLI search loop over the `documents/` directory.
+
+## Technology Stack
+
+- **Language:** Java (JDK 21+ recommended; compiles and runs cleanly on JDK 21 and JDK 22)
+- **GUI:** Java Swing (`JFrame`, `SwingWorker`, custom 2D rounded panels and scrollbars)
+- **File I/O & Monitoring:** Java NIO (`Files.walkFileTree`, `WatchService`)
+- **Concurrency:** `ConcurrentHashMap`, synchronized `InvertedIndex`, daemon watcher thread, `SwingWorker`
+- **External Dependencies:** None (uses the standard JDK only)
+
+## Architecture
 
 ```text
 MiniSearchEngine/
-├── Main.java
-├── DocumentLoader.java
-├── TextProcessor.java
-├── InvertedIndex.java
-├── SnippetGenerator.java
-├── PhraseSearcher.java
-├── StopWordsFilter.java
-├── TFIDFRanker.java
-├── DocumentWatcher.java
-├── SearchEngineGUI.java
-├── README.md
-└── documents/
-    ├── Artificial_Intelligence.txt
-    ├── Space_Exploration.txt
-    ├── Renewable_Energy.txt
-    ├── Electric_Vehicles.txt
-    ├── Robotics_and_Automation.txt
-    ├── Cybersecurity.txt
-    ├── Ocean_Conservation.txt
-    ├── Computer_Networks.txt
-    ├── Healthy_Sleep.txt
-    ├── The_History_of_The_Internet.txt
-    ├── Data_Structures.txt
-    └── Volcanoes.txt
+├── Main.java                 # CLI entry point (indexes ./documents and runs console search loop)
+├── SearchEngineGUI.java      # Swing GUI entry point (background search, history, snippets, preview)
+├── DocumentLoader.java       # Recursive .txt loader (5 MB cap, skips system/build directories)
+├── DocumentWatcher.java      # WatchService daemon updating index on create/modify/delete
+├── TextProcessor.java        # Lowercasing, punctuation stripping, whitespace tokenization
+├── StopWordsFilter.java      # Common stop-word removal for keyword queries
+├── InvertedIndex.java        # Synchronized term -> document -> frequency index
+├── TFIDFRanker.java          # Smoothed TF-IDF scoring across query terms
+├── PhraseSearcher.java       # Contiguous token-sequence matcher for exact phrases
+├── SnippetGenerator.java       # Extracts preview snippet around matched keywords
+├── documents/                # 12 sample .txt documents for testing and demonstration
+└── screenshots/              # Captured GUI screenshot
 ```
 
-## How to Run
+## Prerequisites
 
-1. Install Java JDK 21 or later.
-2. Clone or download this repository.
-3. Open the project folder in Visual Studio Code.
-4. Make sure the `documents` folder contains the text files.
-5. Run `SearchEngineGUI.java` to launch the graphical application.
-6. Enter a search query and select the desired search mode.
-7. Browse the results and open documents directly from the interface.
+- **Java Development Kit (JDK) 21 or newer** (`javac` and `java` on `PATH`)
 
-## Search Modes
+## Installation and Usage
 
-### 1. Normal Search
+### 1. Compile
 
-- Searches for one or more keywords.
-- Filters common stop words.
-- Uses TF-IDF to calculate document relevance.
-- Displays ranked search results with relevant snippets.
+From the repository root:
 
-### 2. Phrase Search
+```bash
+mkdir out
+javac -d out *.java
+```
 
-- Searches for an exact sequence of words.
-- Returns documents containing the requested phrase.
+### 2. Run the Swing GUI
 
-## Graphical User Interface
+By default, `SearchEngineGUI` indexes your home directory and the local `documents/` folder. To scope indexing strictly to the bundled `documents/` corpus (faster startup for demoing):
 
-The application provides an interactive desktop interface with:
+```bash
+java -Dsearch.roots=documents -cp out SearchEngineGUI
+```
 
-- Search input and search mode selection.
-- Search history dropdown.
-- Ranked search results.
-- Highlighted matching keywords.
-- Document preview through the Open Document button.
-- Loading feedback during search operations.
+Or to scan custom directories:
 
-## Automatic Document Monitoring
+```bash
+# Windows (semicolon-separated)
+java -Dsearch.roots="C:\path\to\docs;documents" -cp out SearchEngineGUI
 
-The application monitors the `documents` folder while running.
+# Linux / macOS (colon-separated)
+java -Dsearch.roots="/path/to/docs:documents" -cp out SearchEngineGUI
+```
 
-- Creating a new `.txt` file automatically adds it to the index.
-- Modifying an existing file updates its indexed content.
-- Deleting a file removes it from the index.
+### 3. Run the CLI Interface
 
-This allows the search engine to keep its index synchronized with changes in the local document collection.
+```bash
+java -cp out Main
+```
 
-## Sample Documents
+## Sample Search Examples
 
-The project includes 12 text documents covering different topics, including:
+Using the bundled 12-document corpus in `documents/`:
 
-- Artificial Intelligence
-- Space Exploration
-- Renewable Energy
-- Electric Vehicles
-- Robotics and Automation
-- Cybersecurity
-- Ocean Conservation
-- Computer Networks
-- Healthy Sleep
-- Internet History
-- Data Structures
-- Volcanoes
-
-These documents provide a varied dataset for testing keyword searches and phrase matching.
-
-## Future Improvements
-
-- Persistent search history.
-- Search suggestions and autocomplete.
-- Support for additional document formats.
-- More advanced ranking algorithms.
-- Improved file monitoring and error handling.
+| Mode | Example Query | Expected Behavior |
+| --- | --- | --- |
+| **Keywords (TF-IDF)** | `artificial intelligence neural` | Ranks `Artificial_Intelligence.txt` highest based on term frequency and IDF weighting. |
+| **Keywords (TF-IDF)** | `encryption network security` | Surfaces `Cybersecurity.txt` and `Computer_Networks.txt` with highlighted keyword snippets. |
+| **Exact Phrase** | `renewable energy` | Matches documents containing the exact consecutive token sequence `renewable` followed by `energy`. |
+| **Stop-word Handling** | `the and of` | Prompts that the query contains only common words when using Keyword mode. |
