@@ -1,0 +1,7 @@
+Electric Vehicles
+
+Electric vehicles use electric motors to move the wheels. Most modern electric cars store energy in rechargeable lithium-ion battery packs. An inverter controls the electrical power delivered to the motor.
+
+Regenerative braking allows an electric motor to act as a generator while the vehicle slows down. This process converts part of the vehicle's kinetic energy into electrical energy and sends it back to the battery.
+
+Electric vehicles produce no exhaust emissions while driving, but their total environmental impact also depends on electricity generation, battery manufacturing, and recycling. Charging infrastructure and battery cost remain important topics in the automotive industry.

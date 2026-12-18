@@ -1,0 +1,7 @@
+The History of the Internet
+
+The Internet developed from research networks designed to connect computers and share information. Early networking experiments helped establish methods for sending data between different systems.
+
+The adoption of TCP/IP protocols allowed diverse networks to communicate using a common set of rules. Later, the World Wide Web made online information easier to access through browsers, websites, and hyperlinks.
+
+Today, the Internet supports communication, education, commerce, entertainment, scientific research, and cloud computing. Its continued growth creates challenges involving privacy, security, accessibility, and the spread of unreliable information.

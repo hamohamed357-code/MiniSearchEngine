@@ -1,0 +1,7 @@
+Cybersecurity
+
+Cybersecurity is the practice of protecting computers, networks, software, and data from unauthorized access or damage. Common threats include phishing, malware, ransomware, password attacks, and software vulnerabilities.
+
+Strong security practices include using unique passwords, enabling multi-factor authentication, installing updates, and keeping backups. Organizations also use firewalls, encryption, access controls, and monitoring systems.
+
+Security is not only a technical issue. People must learn to recognize suspicious messages and handle sensitive information carefully. A good security plan combines prevention, detection, response, and recovery.

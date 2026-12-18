@@ -1,0 +1,7 @@
+Renewable Energy
+
+Renewable energy comes from sources that are naturally replenished, such as sunlight, wind, flowing water, and geothermal heat. Solar panels convert sunlight into electricity, while wind turbines use moving air to rotate a generator.
+
+Renewable energy can reduce greenhouse gas emissions and dependence on fossil fuels. Its availability may vary with weather and time of day, so energy storage and reliable electrical grids are important.
+
+Batteries, pumped hydro storage, and improved power management can help balance electricity supply and demand. Engineers continue to improve the efficiency and affordability of renewable energy systems.

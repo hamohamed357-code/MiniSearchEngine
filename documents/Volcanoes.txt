@@ -1,0 +1,7 @@
+Volcanoes
+
+A volcano is an opening in Earth's crust through which molten rock, gases, and ash can reach the surface. Magma is molten rock beneath the surface; once it erupts, it is called lava.
+
+Volcanoes can form near tectonic plate boundaries and above geological hotspots. Eruptions vary in intensity and may produce lava flows, ash clouds, and fast-moving mixtures of hot gas and volcanic material.
+
+Volcanic monitoring uses seismic sensors, gas measurements, satellite images, and ground deformation data. These observations help scientists assess hazards and provide warnings to communities near active volcanoes.

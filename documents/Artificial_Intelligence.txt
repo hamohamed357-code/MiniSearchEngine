@@ -1,0 +1,7 @@
+Artificial Intelligence
+
+Artificial intelligence is a field of computer science focused on building systems that can perform tasks that normally require human intelligence. These tasks include recognizing images, understanding language, making predictions, and solving problems.
+
+Machine learning is one approach to artificial intelligence. Instead of programming every rule manually, developers train a model using examples. Deep learning uses neural networks with many layers to learn complex patterns.
+
+Artificial intelligence is used in healthcare, transportation, education, manufacturing, and customer service. However, AI systems can make mistakes, reflect bias in their training data, and raise questions about privacy and accountability.

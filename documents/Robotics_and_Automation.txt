@@ -1,0 +1,7 @@
+Robotics and Automation
+
+Robotics combines mechanical engineering, electronics, control systems, and computer programming. A robot usually contains a structure, actuators, sensors, a controller, and a power source.
+
+Sensors collect information about the robot and its environment. A controller processes this information and sends commands to motors or other actuators. Feedback allows the robot to adjust its actions when conditions change.
+
+Automation is widely used in factories, warehouses, agriculture, and healthcare. Industrial robots can perform repetitive tasks with speed and precision, while mobile robots can navigate environments and transport objects.

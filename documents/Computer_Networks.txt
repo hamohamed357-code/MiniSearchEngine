@@ -1,0 +1,7 @@
+Computer Networks
+
+A computer network connects devices so they can exchange information and share resources. Networks may use wired connections such as Ethernet or wireless technologies such as Wi-Fi.
+
+The Internet is a large network of interconnected networks. Data is divided into packets, which travel through routers toward their destination. Protocols define how devices communicate and how errors are handled.
+
+IP addresses identify devices on a network, while DNS translates human-readable domain names into IP addresses. Network security, bandwidth, latency, and reliability are important factors in network design.

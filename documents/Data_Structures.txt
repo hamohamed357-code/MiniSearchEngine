@@ -1,0 +1,7 @@
+Data Structures
+
+A data structure is a way to organize and store information so that a program can use it efficiently. Different structures are useful for different tasks.
+
+An array stores elements in indexed positions. A linked list connects nodes using references. A stack follows the last in, first out principle, while a queue follows the first in, first out principle.
+
+A hash map stores key-value pairs and can provide fast average lookup. Trees represent hierarchical relationships, and graphs represent connections between objects. Choosing an appropriate data structure can improve program performance and make code easier to maintain.
